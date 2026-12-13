@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | 1 | 16 | DONE | Partial (Items–Customers deeper) | — |
 | 2 | 16 | DONE | InventoryOnly | — |
-| 3 | 16 | DONE | InventoryOnly | Hub DONE; child Cancel-pass OPEN |
+| 3 | 16 | DONE | InventoryOnly | Hub DONE; **child Cancel-pass DONE** (27/27, 2026-12-13) |
 | 4 | 10 | DONE | InventoryOnly | — |
 
-Next: open each Settings tile (Invoice already known) → inventory checks/tabs → Cancel. Skip Apply. Backup child Cancel only.
+Settings children: see [settings/README.md](settings/README.md). Apply never clicked.

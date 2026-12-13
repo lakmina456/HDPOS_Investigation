@@ -39,3 +39,8 @@ CTRL|Window.8||en=en|L=813|T=497|W=42|H=43|
 | Tile enablement | Enabled even on empty invoice (shows Information) |
 
 Same empty message pattern as Pictorial Billing F3.
+
+## DEEP (2026-12-13 Wave 1)
+
+Re-verified empty F3 → Information `There is no item to Change the Price.`  
+Parity OK with SmartPOS `RequireSelection` / Notify.

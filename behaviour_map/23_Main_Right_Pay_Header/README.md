@@ -58,3 +58,12 @@ LOOKUP_DOT|1854,74|OPENS|
 ## Notes
 
 - Screenshot paths failed once (format); probe text log is authoritative.
+
+## DEEP (2026-12-13 Wave 1)
+
+| Key | Result |
+|---|---|
+| F8 empty | Information `Invoice Quantity is zero.` |
+| F11 empty | Information `There is no invoice in progress.` |
+
+SmartPOS Pay Now / Estimate empty paths already match (**verified** messages).

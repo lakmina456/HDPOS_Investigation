@@ -1,14 +1,14 @@
 # 09 Composite Sales Return — flows
 
-## Flow A — Open / cancel (empty)
+## Flow A — Open / cancel (empty vs dirty)
 
 1. Main billing, empty invoice.
 2. Click toolbar tile **Composite Sales Return**.
 3. Window **Composite Sales Return** opens with next SR number, today’s date, StoreCredit selected, grid empty.
-4. Click **Cancel** → **Confirm Exit**: `Are you sure, you want to cancel composite sales return?` · Yes / No.
-5. **Yes** → back to main. **No** → stay on CSR.
+4. **Empty Cancel:** closes **straight to main** — no Confirm (**verified** deep 2026-12-12).
+5. **Dirty Cancel** (after Add All / lines): **Confirm Exit** `Are you sure, you want to cancel composite sales return?` · Yes / No. **Yes** → main. **No** → stay on CSR.
 
-**Verified.**
+**Verified** both branches.
 
 ## Flow B — Allow without invoice (mode switch)
 
@@ -71,6 +71,22 @@ StoreCredit (default) and Return Cash are selectable. GiftCard / Cheque / BankTr
 
 **Enablement UNTESTED** beyond “not unlocked by items alone”.
 
-## Flow H — Persist (blocked)
+## Flow H — Persist / empty Accept
 
-Accept (F8) / Accept & Print (F5) / Send email / Send SMS: **not clicked** (live DB).
+1. Empty grid **Accept (F8)** → Information `Please Select at least one item` → OK → stay on CSR (**verified** deep). Does not save.
+2. Accept with lines / Accept & Print (F5) / Send email / Send SMS: **not clicked** (live DB / print).
+
+## Flow I — Edit document number / date
+
+1. Click Sales Return Number static (`Hyp-SRnnnnn`) **or** Date static → **Edit Document Number And Date**.
+2. On open: Prefix combo editable; Number DIS; datetime picker DIS; **OK DIS**; Cancel en.
+3. **Change Number** → Number edit + OK enable. **Change Date** → datetime picker + OK enable.
+4. Cancel used (OK not clicked).
+
+**Verified** deep.
+
+## Flow J — Invoice vs Reference pickers
+
+Both Invoice Number `...` and Reference Number `...` open **Sales Invoice Manager**. Same title; no distinct ref-only picker observed.
+
+**Verified** deep.

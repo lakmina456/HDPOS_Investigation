@@ -1,63 +1,30 @@
 # 14 Sales Return
 
-Status: **CLOSED** (parent / open-level)  
+Status: **CLOSED** + **DEEP** (2026-12-13)  
 Toolbar MSAA tile: **Sales Return**  
 Primary window: **Sales Return Manager**  
-Date: 2026-12-12  
-Verified: live HDPOSsmartV2.SA.exe via tools/hdpos-audit/behaviour_one.ps1  
-Screenshots / raw: `screenshots/` · probes: `probes.txt`
+Verified: live HDPOSsmartV2.SA.exe  
+Screenshots: `screenshots/` · probes: `probes.txt`, `deep_probes.txt`
 
-## Probes (verbatim log)
+## Deep findings (2026-12-13)
 
-```
-TILE_STATE|Disabled=False|Cx=288|Cy=23
-OPENED|Sales Return Manager
-CLICK|Show In Date Range|STAY|Sales Return Manager
-SKIP_DESTRUCTIVE|->
-CLICK|!|OPENS|Advanced Search|MSG|( Any of the comma separated text may be present in the row ) || ( Search text MUST be present in ALL selected columns ) || ( Search text could be present in ANY of the selected columns ) || Comparison Operator : || Columns to Search : || Clear All || Select All
-CLICK|Search|STAY|Sales Return Manager
-CLICK||STAY|Sales Return Manager
-CLICK||STAY|Sales Return Manager
-SKIP_TILE|Delete Sales Return
-FINAL|HDPOS Smart V2
-```
+- `!` → **Advanced Search** (same dialog family as SIM).
+- Show In Date Range can empty the grid (`Total Records : 0`).
+- Esc closes.
+- MSAA only clearly named **Delete Sales Return**; Add/View tiles exist in UI (SmartPOS has all three).
 
-## Open inventory (if captured)
+## Gap table (parity)
 
-```
-WINDOW=Sales Return Manager
-CTRL|Window.8||en=en|L=573|T=291|W=773|H=460|
-CTRL|Window.8||en=en|L=573|T=338|W=773|H=413|
-CTRL|Window.8||en=en|L=573|T=376|W=773|H=338|
-CTRL|SCROLLBAR||en=en|L=574|T=696|W=771|H=17|
-CTRL|Window.8||en=en|L=573|T=375|W=773|H=1|
-CTRL|Window.8||en=en|L=573|T=714|W=773|H=37|
-CTRL|Window.8||en=en|L=573|T=714|W=773|H=37|
-CTRL|STATIC||en=en|L=573|T=736|W=773|H=15|Total Records : 4
-CTRL|Window.8||en=en|L=573|T=338|W=773|H=37|
-CTRL|Window.8||en=en|L=573|T=338|W=516|H=37|
-CTRL|Window.8||en=en|L=573|T=338|W=516|H=36|
-CTRL|SysDateTimePick32||en=en|L=833|T=346|W=105|H=20|12/12/2026
-CTRL|STATIC||en=en|L=769|T=349|W=61|H=13|To Date :
-CTRL|SysDateTimePick32||en=en|L=657|T=346|W=105|H=20|12/12/2026
-CTRL|STATIC||en=en|L=580|T=349|W=73|H=13|From Date :
-CTRL|BUTTON|push|en=en|L=957|T=348|W=126|H=17|Show In Date Range
-CTRL|Window.8||en=en|L=1089|T=338|W=257|H=37|
-CTRL|BUTTON|push|en=en|L=1314|T=344|W=24|H=22|->
-CTRL|BUTTON|push|en=en|L=1291|T=344|W=24|H=22|!
-CTRL|BUTTON|push|en=en|L=1224|T=344|W=68|H=22|Search
-CTRL|EDIT||en=en|L=1099|T=345|W=121|H=20|
-CTRL|Window.8||en=en|L=573|T=291|W=773|H=47|
-CTRL|Window.8||en=en|L=573|T=291|W=743|H=47|toolStrip1
-CTRL|Window.8||en=en|L=1316|T=291|W=30|H=47|
-CTRL|BUTTON|push|en=en|L=1321|T=294|W=22|H=22|
-CTRL|BUTTON|push|en=en|L=1319|T=292|W=22|H=22|
-CTRL|Window.8||en=en|L=573|T=751|W=773|H=31|
-TILE|Idx=3|Dis=False|Cx=110|Cy=23|Delete Sales Return
-```
+| Original | SmartPOS before | Change |
+|---|---|---|
+| `!` → Advanced Search | cleared search/date | **Fixed:** `AdvancedSearchWindow` |
+| Empty View/Delete | tiles greyed / silent | **Fixed:** Information prompts |
+| Footer Total Records | present | Parity OK |
+| Composite Print / Email / SMS | not built | **Still stub** (Phase B) |
 
-## Notes
+## Close criteria
 
-- Generated from live probe pass. Prefer this over shallow button_audit when they conflict.
-- Destructive Save/Print/Delete/OK-on-change skipped unless noted as validation-only Information.
-- Child windows documented at open-level only unless listed in probes.
+- [x] Open + Advanced Search + date filter + Esc  
+- [x] Empty-selection messaging applied  
+- [ ] Add/View MSAA names + with-row delete (skipped Delete)  
+- [ ] Composite print/email (deferred)  

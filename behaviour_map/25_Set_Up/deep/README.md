@@ -11,7 +11,7 @@ Artifacts: `p{page}_{idx}_{Name}.md` + `.inv.txt` · Settings hub children → `
 |---|---|---|
 | A — Sidebar inventory | All **58** modules pages 1–4 | **DONE** (58 `.md` files) |
 | B — Safe tile opens | View / Show Filters / History / Stock / Advanced Search `!` | Partial (Items, GRN, Manage Stock…Customers deep; InventoryOnly for rest) |
-| C — Settings children | 27 right-pane tiles, Cancel only | Hub labels inventoried; **Invoice Settings** sampled earlier (Cancel); remaining children next |
+| C — Settings children | 27 right-pane tiles, Cancel only | **DONE** 2026-12-13 — [settings/](settings/README.md) all 27 Cancel-only |
 
 ## Page 1 (16)
 

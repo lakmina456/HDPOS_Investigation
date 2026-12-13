@@ -180,3 +180,18 @@ TILE|Idx=4|Dis=False|Cx=154|Cy=23|Sales Return
 - Generated from live probe pass. Prefer this over shallow button_audit when they conflict.
 - Destructive Save/Print/Delete/OK-on-change skipped unless noted as validation-only Information.
 - Child windows documented at open-level only unless listed in probes.
+
+## DEEP (2026-12-13 Wave 2)
+
+Status: **CLOSED** + **DEEP** (button wiring parity). Parent open-level inventory already captured.
+
+### Gap table
+
+| Original | SmartPOS before | Change |
+|---|---|---|
+| Customer link / `...` → Customer Manager | NotBuilt on Pictorial | **Fixed:** `PickCustomerCommand` |
+| Pay Now (F8) button | NotBuilt | **Fixed:** `PayNowCommand` |
+| Estimate / Save&Print Estimate | NotBuilt | **Fixed:** `EstimateCommand` (still NotBuilt after empty check, same as main) |
+| Sales Executive `...` | Employee picker | Still NotBuilt (main also has no SE lookup on billing) |
+| Sub categories | info | Still "not built yet" Information |
+| Print Invoice As Token | skip | Deferred |

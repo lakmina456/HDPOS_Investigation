@@ -26,3 +26,7 @@ WITH_ITEM_OPENS|Invoice Item Price|MSG|14.00 || Difference in Invoice Total Sell
 - Generated from live probe pass. Prefer this over shallow button_audit when they conflict.
 - Destructive Save/Print/Delete/OK-on-change skipped unless noted as validation-only Information.
 - Child windows documented at open-level only unless listed in probes.
+
+## DEEP (2026-12-13 Wave 1)
+
+Empty invoice: tile **DIS** (**verified**). SmartPOS fades when `!HasLines`. Parity OK.

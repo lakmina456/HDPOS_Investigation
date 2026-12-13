@@ -1,21 +1,25 @@
 # 09 Composite Sales Return
 
-Status: **CLOSED** (parent window)  
+Status: **CLOSED** (parent) + **DEEP** (2026-12-12 night pass)  
 Parent entry: Main billing toolbar tile **Composite Sales Return** (MSAA Idx 1; leftmost yellow loop-arrows tile)  
 Opened by: toolbar tile click (always enabled on empty invoice in this session)  
-Date: 2026-12-12  
+Date: 2026-12-12 (initial + deep)  
 Verified against: live `HDPOSsmartV2.SA.exe` via `tools/hdpos-audit/`  
-Screenshots: `screenshots/`  
+Screenshots: `screenshots/` (incl. `100`–`118` deep)  
+Probe log: `deep_probes.txt`  
 Cross-link shallow audit: `../../button_audit/screenshots/09_Window_Composite_Sales_Return.md`
 
-## Corrections vs older button_audit (2026-12-12)
+## Corrections vs older button_audit / first CLOSED note (2026-12-12)
 
 - Tile Idx 1 is **Composite Sales Return**, not “Refresh”. Separate tile **Sales Return** (Idx 8) opens Sales Return Manager.
 - `Change Quantity F2` / `Change Price F3` are **not** DB-destructive by themselves; with a selected return line they open dialogs. Empty grid: no dialog (silent no-op).
 - `Remove Item F4` opens **Confirm Delete** (in-memory list); Yes would remove line, not post a saved return.
-- `View Sales Invoice` / `Sales Tax Detail` are conditional; audit “nothing changed” was empty-grid state.
+- `View Sales Invoice`: button can stay **enabled** with empty grid; click is **silent no-op** (stays on CSR). Opens **Sales Invoice Details** only with invoice context / lines from invoice.
 - `Add All Items from Invoice` enables when **Allow to Return Without Invoice** is unchecked (invoice mode), including when an invoice number is already present.
-- `Cancel` does not close silently: opens **Confirm Exit**.
+- **Cancel is dirty-gated:** empty / untouched CSR → Cancel closes **straight to main** (no Confirm). After lines loaded (Add All / items) → **Confirm Exit**. First CLOSED note that Cancel always Confirm-Exit was **wrong for empty**.
+- Sales Return Number + Date statics open **Edit Document Number And Date** (same dialog).
+- Empty **Accept (F8)** → Information `Please Select at least one item` (does **not** save). Accept && Print still not clicked (print risk).
+- Invoice Number `...` and Reference Number `...` both open **Sales Invoice Manager** (same window title).
 
 ## 1. Entry
 
@@ -82,25 +86,27 @@ See [flows.md](flows.md).
 | Title | Body (exact) | Trigger |
 |---|---|---|
 | Information | Please select the Item to show the tax details. | Edit Sales Return Tax with no line |
+| Information | Please Select at least one item | Accept (F8) with empty grid (**verified** deep) |
 | Warning | Item "Amul Pasturised Butter 100g" with Barcode "T00080" has an expiry date of "04/12/2017" this is "3531""days" earlier than today. | Add All Items (expired stock) — punctuation as shown |
 | Confirm Delete | Are you sure, you want to remove "Amul Pasturised Butter 100g" from list? | Remove Item F4 |
-| Confirm Exit | Are you sure, you want to cancel composite sales return? | Cancel |
+| Confirm Exit | Are you sure, you want to cancel composite sales return? | Cancel **only when dirty** (lines present) |
 
-## 8. Open children (open-level done)
+## 8. Children
 
 | Child | Opened by | Deep note |
 |---|---|---|
+| **Edit Document Number And Date** | Sales Return Number or Date static | **Deep:** Prefix combo (`Hyp-SR`), Number edit (DIS until Change Number), datetime picker (DIS until Change Date), Change Number / Change Date, Sample Code, OK (DIS until a Change* unlock), Cancel. OK not clicked. Shots `105`/`112`/`113` |
 | Customer Manager | Customer `...` | `button_audit/..._Customer_Manager.md` |
 | Select Warehouse | Warehouse `...` | open-level here |
-| Select Item | Item Name / Search Code `...` (allow-without mode) | open-level |
+| Select Item | Item Name / Search Code `...` (allow-without mode) | open-level; OK can return to CSR |
 | Select Employee | Sales Executive `...` | open-level |
 | Manage Document Note | Pick Message | open-level / audit |
-| Sales Invoice Manager | Invoice / Ref `...` | open-level / audit |
+| Sales Invoice Manager | Invoice **or** Ref `...` | same window for both (**verified** deep) |
 | Select Item By Name | By Item Name | open-level |
 | Tax Manager | Change Sales Return Tax tile | open-level / audit |
 | Change Tax Structure Detail For Item | Edit Sales Return Tax (with line) | open-level |
 | Tax Structure Detail | Sales Tax Detail | open-level |
-| Sales Invoice Details | View Sales Invoice | open-level |
+| Sales Invoice Details | View Sales Invoice (with invoice context) | empty click = silent |
 | Enter Batch Quantity | F2 | open-level |
 | Change Price | F3 | open-level |
 | Confirm Delete / Confirm Exit / Information / Warning | as above | messages captured |
@@ -109,35 +115,34 @@ See [flows.md](flows.md).
 
 | Control | Why | Inferred purpose |
 |---|---|---|
-| Accept (F8) | Would save sales return | Persist return |
+| Accept (F8) with lines | Would save sales return | Persist return (empty Accept **was** probed → Information only) |
 | Accept && Print (F5) | Save + print | Persist + print |
 | Send email | May send / queue email | Customer email |
 | Send SMS | Disabled anyway | Customer SMS |
+| OK inside Edit Document Number And Date | Would change SR#/date | Document identity |
 | Change (F8) inside Change Price | Would alter line price | Price override |
 | OK (F8) inside Enter Batch Quantity after edit | Would change qty | Qty change (Cancel used) |
 | Yes on Confirm Delete | Would remove line | In-memory remove (No used) |
 
-## 10. Unknowns / UNTESTED
+## 10. Unknowns / UNTESTED (remaining)
 
-- Help `?` button: click produced no new top-level window (**verified** no dialog); may open external help — **UNTESTED** further.
-- Exact enablement for GiftCard / Cheque / BankTransfer / Save Advance Amount.
+- Help `?` button: no top-level dialog (**verified**); may open external help — still UNTESTED further.
+- Exact enablement for GiftCard / Cheque / BankTransfer / Save Advance Amount (still DIS with lines + Return Cash).
 - Exact enablement for Send SMS (mobile populated still DIS).
-- Whether Freight/Packing become editable under settings.
-- Business Location `...` enablement.
-- Date / Sales Return Number link click behaviour.
-- Accept validation messages on empty return.
-- Without-invoice full add-item → accept path.
-- Reference Number picker distinct from Invoice Number (both opened Sales Invoice Manager in prior audit).
+- Whether Freight/Packing/Additional Tax edits unlock under settings (still DIS/readonly).
+- Business Location `...` (still DIS this session).
+- Without-invoice: select row in Select Item → line totals → Accept path (OK without row selection did not clearly add a priced line).
+- Accept && Print empty-message (skipped; likely same as Accept or then print).
 
 ## 11. Close criteria checklist
 
 - [x] Visible controls inventoried
 - [x] Safe clickables exercised (or explained)
 - [x] Disabled explained or marked UNTESTED with reason
-- [x] Child windows documented at open-level / cross-linked
-- [x] Returned to clean main (`HDPOS Smart V2`) via Cancel → Confirm Exit → Yes
+- [x] Child windows documented at open-level / cross-linked; Edit Document deep
+- [x] Returned to clean main (`HDPOS Smart V2`) — empty Cancel direct; dirty Cancel → Confirm Exit → Yes
 - [ ] Full deep re-crawl of every Customer Manager tile — deferred to existing `button_audit` + future pass if needed
 
 ## Parity hint (observation only)
 
-SmartPOS must treat leftmost main toolbar tile as **Composite Sales Return** (not refresh) if matching live HDPOS MSAA behaviour; keep separate **Sales Return** manager entry. Match Allow-checkbox mutual exclusion, Confirm Exit / Confirm Delete wording, expiry Warning on Add All, and F2/F3/F4/F11 behaviours above.
+SmartPOS must treat leftmost main toolbar tile as **Composite Sales Return** (not refresh); keep separate **Sales Return** manager. Match Allow mutual exclusion, dirty-gated Confirm Exit, empty Accept Information wording, Edit Document Number And Date from SR#/Date, Invoice+Ref both → Sales Invoice Manager, silent empty View Sales Invoice, expiry Warning on Add All, F2/F3/F4/F11.

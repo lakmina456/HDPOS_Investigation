@@ -1,20 +1,27 @@
 # 11 Cash Register Transfer Document
 
-Status: **CLOSED** (parent)  
+Status: **CLOSED** + **DEEP** (2026-12-12 night)  
 Parent entry: Main billing toolbar tile **Cash Register Transfer Document** (MSAA Idx 4)  
 Window title: **Add New Cash Transfer**  
-Date: 2026-12-12  
-Verified against: live `HDPOSsmartV2.SA.exe`  
-Screenshots: `screenshots/`  
+Date: 2026-12-12 (initial + deep)  
+Verified against: live `HDPOSsmartV2.SA.exe` via `tools/hdpos-audit/`  
+Screenshots: `screenshots/` (incl. `100`–`129` deep)  
+Probe log: `deep_probes.txt`  
 Cross-link: `../../button_audit/screenshots/11_Window_Add_New_Cash_Transfer.md`
 
-## Corrections vs older button_audit
+## Corrections vs older notes
 
-- Mode radios **Empty Cash Register** vs **Transfer To Cash Register** change which destination lookup is enabled (not “nothing changed”).
-- **Cancel** closes back to main **without** Confirm (unlike Composite Sales Return).
-- **Pick Message** → Manage Document Note; OK with no selection → **Information**: `Please select note.` Use **Close** to dismiss the note picker (OK loops Information).
-- **Show Additional Transaction Detail** (card strip tile) → **Credit Card Transaction Detail**.
-- To Cash Register `...` → **Select To Cash Register** (not a no-op).
+- Mode radios **Empty Cash Register** vs **Transfer To Cash Register** change which destination lookups are enabled.
+- **Cancel** and **Esc** both close back to main **without** Confirm (**verified** deep).
+- Cash Transfer Number + Date → **Edit Document Number And Date** (same pattern as CSR).
+- **Select Denomination** (static label, clickable) → **Currency Denominations** (Clear / OK / Cancel; qty edits). OK not clicked.
+- Empty-ish **Save (F8)** (no destination) → Information `Please specify 'Adjustment Cash Register'.` (does not save).
+- Default open: **To Cash Register** `...` enabled → **Select To Cash Register**.
+- **Empty Cash Register** click: enables an extra `...` (~1255,293) → **Manage Cash Register** (Show All / Show Adjusted / Show General / Search / OK / Cancel). Classic **To Bank** `...` (@1256,239) stayed DIS in this state.
+- Toggling **Transfer To Cash Register** can flip to bank path: To Cash DIS, **To Bank** `...` en → **Select Bank Branch**.
+- **Select Bank Account** `...` stayed DIS until a bank is chosen (**still lightly U** after branch OK — hung risk; Cancel used).
+- Help `?`: no new dialog (**verified**).
+- Pick Message → Manage Document Note; OK with no selection → Information `Please select note.` Use **Close** on note picker.
 
 ## 1. Entry
 
@@ -23,30 +30,29 @@ Cross-link: `../../button_audit/screenshots/11_Window_Add_New_Cash_Transfer.md`
 | From | Main billing |
 | Trigger | Toolbar tile `Cash Register Transfer Document` |
 | Enabled on empty invoice | Yes (**verified**) |
+| Modal | Yes — main disabled while open (**verified** deep) |
 | Opens | **Add New Cash Transfer** |
 
-Default (this DB): Cash Transfer Number `Hyp-TD00003`; Date today; Business Location locked; From Cash Register `01 - Manager's Drawer` locked; mode appears as Transfer-oriented (To Cash Register lookup enabled); Cash Amount prefilled with current cash; Card/Cheque/Food Coupon sections show expected totals matching register amount dialog; Total Expected / Total Submitted footers.
+Default (this DB): Cash Transfer Number `Hyp-TD00003`; Date today; Business Location locked; From Cash Register `01 - Manager's Drawer` locked; To Cash Register lookup enabled; Cash Amount prefilled with current cash.
 
 ## 2. Window anatomy
 
-1. Header: Cash Transfer Number · Date · Business Location (locked) · Help `?` · **Empty Cash Register** check/radio  
+1. Header: Cash Transfer Number · Date · Business Location (locked) · Help `?` · **Empty Cash Register**  
 2. Transfer block: From Cash Register (locked) · **Transfer To Cash Register** · To Cash Register + `...` · To Bank + `...` · Select Bank Account + `...`  
-3. **Cash Details**: Current Cash Amount Expected · Cash Amount (editable) · Select Denomination  
+3. **Cash Details**: Current Cash Amount Expected · Cash Amount (editable) · **Select Denomination**  
 4. **Card Details**: amounts, slip counts, grid + tiles Select All / Unselect All / Invert Selection / Show Additional Transaction Detail  
-5. **Food Coupon Details**  
-6. **Cheque Details**  
-7. Note + Pick Message · Total Expected · Total Submitted · Save & Print (F5) · Save (F8) · Cancel  
+5. **Food Coupon Details** · **Cheque Details**  
+6. Note + Pick Message · Total Expected · Total Submitted · Save & Print (F5) · Save (F8) · Cancel  
 
-## 3. Mode enablement (**verified**)
+## 3. Mode / destination enablement (**verified** deep)
 
-| Control | Transfer To Cash Register mode | Empty Cash Register mode |
-|---|---|---|
-| To Cash Register + `...` | **enabled** → Select To Cash Register | **disabled** |
-| To Bank + `...` | **disabled** | **enabled** (opens bank picker when exercised) |
-| Select Bank Account + `...` | **disabled** | stayed **disabled** until bank chosen (**UNTESTED** after pick) |
-| Business Location / From Register `...` | disabled | disabled |
-| Cash Amount edit | enabled | enabled |
-| Save / Save & Print | enabled (not clicked) | enabled |
+| State | To Cash Register `...` | To Bank `...` | Extra / notes |
+|---|---|---|---|
+| On open (transfer-oriented) | **en** → Select To Cash Register | **DIS** | BizLoc / From Register `...` DIS |
+| After **Empty Cash Register** | stayed **en** this session | stayed **DIS** | new `...` ~1255,293 **en** → **Manage Cash Register** |
+| After toggle **Transfer To Cash Register** | **DIS** | **en** → **Select Bank Branch** | Bank Account `...` still DIS until branch chosen |
+
+Cash Amount edit stays enabled. Save / Save & Print stay enabled (Save empty → Information only).
 
 ## 4. Controls
 
@@ -61,48 +67,61 @@ See [flows.md](flows.md).
 | Key | Action | Notes |
 |---|---|---|
 | F5 | Save & Print | **NOT CLICKED** |
-| F8 | Save | **NOT CLICKED** |
+| F8 | Save | Empty dest → Information (**verified**); with dest **NOT CLICKED** |
+| Esc | Close window | Closes to main, **no Confirm** (**verified** deep) |
 
 ## 7. Messages
 
-| Title | Body | Trigger |
+| Title | Body (exact) | Trigger |
 |---|---|---|
 | Information | Please select note. | Pick Message → OK with no note selected |
+| Information | Please specify 'Adjustment Cash Register'. | Save (F8) without destination / adjustment register |
 
 ## 8. Children
 
-| Child | Opened by |
-|---|---|
-| Select To Cash Register | To Cash Register `...` (transfer mode) |
-| Bank / account picker | To Bank `...` (empty mode) — title captured when open succeeds |
-| Manage Document Note | Pick Message |
-| Credit Card Transaction Detail | Show Additional Transaction Detail tile |
-| Information | note OK without selection |
-
-Deep tile crawls of note picker: see `button_audit` Manage Document Note notes.
+| Child | Opened by | Deep |
+|---|---|---|
+| Edit Document Number And Date | Number or Date static | Cancel only |
+| Select To Cash Register | To Cash Register `...` | Cancel |
+| Manage Cash Register | Empty-mode extra `...` | Cancel (OK skipped) |
+| Select Bank Branch | To Bank `...` (bank path) | Cancel |
+| Select Bank Account (inferred) | Bank Account `...` after branch | **U** enable after OK |
+| Currency Denominations | Select Denomination | Clear/OK/Cancel; Cancel used |
+| Manage Document Note | Pick Message | Close |
+| Credit Card Transaction Detail | Show Additional Transaction Detail tile | first pass |
+| Information | Save empty / note OK empty | OK dismiss |
 
 ## 9. Not clicked
 
-Save (F8), Save && Print (F5) — would persist cash transfer / print.
+Save with valid destination, Save && Print (F5), Currency Denominations OK, Manage Cash Register OK, Select Bank Branch OK, Send paths N/A.
 
-## 10. Unknowns / UNTESTED
+## 10. Unknowns / remaining U
 
-- Exact title of To Bank picker (screenshot `024` when captured).
-- Whether selecting a bank enables Select Bank Account.
-- Select Denomination click target (label present; no clear button in inventory).
-- Help `?` buttons (empty caption) — no dialog proven this session.
-- Select All / Unselect All / Invert Selection effects on card/cheque grids (in-window selection only; no new window).
-- Behaviour with invoice in progress on main.
-- Validation messages on Save with empty destination.
+- Exact enablement of Select Bank Account after confirming a bank branch (OK skipped; hang risk on some Cancel paths).
+- Whether Empty vs Transfer are exclusive radios or independent toggles (UI behaves like toggles with asymmetric `...` targets).
+- Help `?` further (no dialog).
+- Invoice-in-progress on main while opening transfer.
+- Card/cheque Select All effect beyond stay-on-window.
 
 ## 11. Close criteria
 
-- [x] Inventory + mode enablement  
-- [x] Safe lookups / tiles probed  
-- [x] Cancel exit verified (no confirm)  
-- [x] Saves skipped  
+- [x] Inventory + mode enablement rechecked  
+- [x] Number/Date, Denomination, Save validation, Esc, Cancel  
+- [x] Safe lookups Cancelled  
+- [x] Saves with persist skipped  
 - [x] Back on main  
 
 ## Parity hint
 
-SmartPOS Add New Cash Transfer must gate To Register vs To Bank by Empty vs Transfer mode; Cancel should dismiss without Confirm; Cash Amount editable; card detail tile opens read-only card txn detail; never auto-OK note picker.
+SmartPOS Add New Cash Transfer: gate To Register vs To Bank / Manage Cash Register by mode; Cancel **and** Esc dismiss without Confirm; Select Denomination → denomination calculator dialog; empty Save → `Please specify 'Adjustment Cash Register'.`; Number/Date edit dialog; never auto-OK note picker or Save.
+
+## Gap table (parity 2026-12-13 Phase B)
+
+| Original | SmartPOS before | Change |
+|---|---|---|
+| To Bank `...` → Select Bank Branch | "not built yet" | **Fixed:** `PickerWindow` "Select Bank Branch" |
+| Bank Account `...` after branch | forced disabled / stub | **Fixed:** enables after branch; "Select Bank Account" picker |
+| Pick Message → Manage Document Note; empty OK → Please select note. | Information only, no picker | **Fixed:** `Manage Document Note` picker + empty OK message |
+| Find slip | stub | **Still stub** |
+| Save & Print printing | status "Printing is not built yet." | **Still stub** |
+| Empty-mode Manage Cash Register `...` | no extra lookup control | **Still gap** (documented) |

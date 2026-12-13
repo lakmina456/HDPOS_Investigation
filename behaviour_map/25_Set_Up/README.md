@@ -80,9 +80,10 @@ Opening **Settings** replaces the right pane with a **3×9 button grid** (27 til
 | Category Tree | SMS Settings | Appointment Fields |
 | Additional Licenses | Employee Fields | Time Token |
 
-### Invoice Settings (sample child, Cancel only)
+### Settings children (Cancel-only, 2026-12-13 Wave 3)
 
-Tabs: **Page1** · **Page2** · **Page3** · **Customer Display Settings**. Page1 groups include Warnings, Operations, Customer, panels (Offer Details / Hold Note / Dining Table), Invoice Screen Grid columns, Totals, Payment Settings, **Invoice Express Pay Settings** (see entry **24**). Buttons: **Apply** · **Cancel**. Other 26 Settings children **not** opened (Backup skipped on purpose).
+All **27** tiles opened and closed with Cancel/Close/Esc — see [deep/settings/README.md](deep/settings/README.md).  
+**Invoice Settings** still the richest sample (Express Pay toggles → entry **24**). Apply never clicked.
 
 ## Automation gotchas
 
@@ -94,18 +95,17 @@ Tabs: **Page1** · **Page2** · **Page3** · **Customer Display Settings**. Page
 
 ## SmartPOS parity notes
 
-- SmartPOS Set-Up is still **“not built yet”** — this map is the spec for a future hub.
+- SmartPOS Set-Up **hub is built** (built managers + placeholders). Settings **children** stay deferred except overlaps already built (Reorder, Category Manager).
 - Never copy About Us HDPOS/Hyper Drive strings or logos.
 - Footer Backup/Restore should warn like the original; do not auto-run restore in tests.
 
 ## Deep pass (`deep/`)
 
 See [deep/README.md](deep/README.md). Every sidebar module has `p*_*.md` + `.inv.txt` (toolbar tiles, filters, buttons).  
-Safe tile opens done for several page-1 modules; rest inventory-only. Settings hub 27 tiles listed; Invoice Settings Cancel-sampled; other Settings children still open.
+Safe tile opens done for several page-1 modules; rest inventory-only. Settings children Cancel-pass **complete** (`deep/settings/`).
 
 ## Not checked / open depth
 
-- Remaining Settings children beyond Invoice (Cancel-only pass).
-- Setup Button Reorder Manager contents.
-- Save/Delete/Add inside any module manager (live DB).
+- Apply inside any Settings child (live DB / config persist).
 - Full safe-probe pass on pages 2–4 View/Show tiles.
+- Save/Delete/Add inside module managers (live DB).

@@ -39,3 +39,7 @@ Opens **Confirm?** with body: `Are you sure, you want to switch the user ?` · *
 ## Notes
 
 - Maximize main before clicking this tile; MSAA click coords can be wrong if window not maximized.
+
+## DEEP (2026-12-13 Wave 2)
+
+Confirm body and title already match. SmartPOS: `Confirm?` + `Are you sure, you want to switch the user ?`; **No** returns to billing; **Yes** → status "Switch User is not built yet" (login screen deferred). `DialogService.Confirm` now defaults focus to **No** (parity with MessageWindow.Confirm).

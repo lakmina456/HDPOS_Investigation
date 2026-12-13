@@ -3,10 +3,10 @@
 ## Flow A — Open and close
 
 1. Main billing (empty or with items).
-2. Toolbar **Current Cash Register Amount**.
-3. Modal **Cash Register Amount Details** shows register summary; main disabled.
-4. **Close** (`BM_CLICK`) → main restored.
-5. **Esc** does not close.
+2. Toolbar **Current Cash Register Amount** (MSAA Idx 3).
+3. Modal **Cash Register Amount Details**; main `IsWindowEnabled` = false.
+4. **Close** (mouse or `BM_CLICK`) → main restored and re-enabled.
+5. **Esc** also closes → main (**verified** deep; corrects first CLOSED note).
 
 **Verified.**
 
@@ -16,6 +16,14 @@ Print (F5) enabled always on open. **Not clicked** (printer / side effects).
 
 ## Flow C — With invoice in progress
 
-Tile stays enabled with a line on the invoice. Dialog opens same way. Closing does not clear the invoice. (Test line cancelled afterwards via Cancel Invoice F10 → Confirm Yes.)
+Tile stays enabled with a line on the invoice. Dialog opens same way. Closing does not clear the invoice. (First pass: test line cancelled afterwards via Cancel Invoice F10 → Confirm Yes.)
+
+**Verified** (first pass).
+
+## Flow D — Total composition
+
+Total = Current Cash + cheque `with amount` + credit-card `with amount` + Current Food Coupon Amount.
+
+Deep sample matched exactly.
 
 **Verified.**

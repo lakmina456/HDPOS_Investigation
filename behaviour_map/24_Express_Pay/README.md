@@ -54,3 +54,19 @@ Opened live under **Invoice Settings** (Page1), Cancel only (no Apply):
 - Behaviour when “Show Invoice Express Pay Warning” is on.
 - Behaviour when Returnable Amount popups are unchecked in Invoice Settings.
 - Print dialog contents beyond seeing **Save Print Output As** (cancelled / dismissed; live DB already advanced one invoice).
+
+## DEEP (2026-12-13 Wave 1) — empty only
+
+F5 empty → Information `Invoice amount is zero.` (**re-verified**).  
+With-item Returnable Amount → **Wave 2**.
+
+## DEEP (2026-12-13 Wave 2) — with-item Returnable
+
+Implemented from prior live map (E-008 / 020_returnable_amount) — **no new original save** this wave.
+
+| Step | Original | SmartPOS |
+|---|---|---|
+| F5 with lines | Returnable Amount (editable Received, Ctrl+P fill) | `ExpressReturnableWindow` |
+| Received &lt; Final + OK | Error `Received amount cannot be less than final invoice total.` | same Error modal; dialog stays |
+| Cancel / Esc | no save | no save |
+| Received ≥ Final + OK | save cash, no Confirm; may print | save cash, no Confirm; print still stub |

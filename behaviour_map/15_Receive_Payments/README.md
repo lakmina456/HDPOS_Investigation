@@ -153,3 +153,22 @@ TILE|Idx=5|Dis=False|Cx=198|Cy=23|Invert Invoice Selection
 - Generated from live probe pass. Prefer this over shallow button_audit when they conflict.
 - Destructive Save/Print/Delete/OK-on-change skipped unless noted as validation-only Information.
 - Child windows documented at open-level only unless listed in probes.
+
+## DEEP (2026-12-13 Wave 1)
+
+Status upgraded: **CLOSED** + **DEEP** (empty-customer Save path).  
+`deep_probes.txt` · shot `202_save_no_customer.png`.
+
+| Probe | Result |
+|---|---|
+| Save (F8) no customer | Information `Please Select 'Customer'.` |
+
+### Gap table
+
+| Original | SmartPOS before | Change |
+|---|---|---|
+| Save no customer → Information modal | status Error line | **Fixed:** Information `Please Select 'Customer'.` |
+| Pick Message → Manage Document Note | NotBuilt | **Fixed:** PickName Manage Document Note |
+| Empty-grid View/Select All msgs | commands disabled | **Fixed:** Information exact strings |
+| Invert Invoice Selection | no tile | Still deferred (no icon asset) |
+| Save & Print printing | stub suffix | Still stub |

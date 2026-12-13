@@ -46,3 +46,9 @@ CTRL|STATIC||en=en|L=759|T=488|W=112|H=13|Select Cash Register :
 - Generated from live probe pass. Prefer this over shallow button_audit when they conflict.
 - Destructive Save/Print/Delete/OK-on-change skipped unless noted as validation-only Information.
 - Child windows documented at open-level only unless listed in probes.
+
+## DEEP (2026-12-13 Wave 1)
+
+Opened **Change Business Location**; Esc → main. Labels: Select Location, Select Cash Register, Address.  
+Invoice-in-progress warning: cross-check E-004 / SmartPOS `EnsureNoInvoiceInProgress` (not re-probed with item).  
+Parity OK with shared `ChangeRegisterWindow(locationMode: true)`.
